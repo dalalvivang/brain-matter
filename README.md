@@ -1,0 +1,137 @@
+# Brain Matter (`bm`)
+
+**Local-First AI Context Firewall & Hybrid Knowledge Engine**
+
+Brain Matter (`bm`) is a **free, zero-egress proprietary Rust binary** (`#![forbid(unsafe_code)]`) serving an on-demand MCP `stdio` server and local SQLite FTS5 indexing engine at the **endpoint boundary** between your Markdown/CSV knowledge vault and AI assistants (Claude Desktop, Cursor, Windsurf, or local MCP hosts).
+
+It gives AI agents millisecond BM25 search over local files **without leaking `.env` secrets, private directories, API keys, financial PII, or prompt-injection payloads into model context.**
+
+![Brain Matter Live Context Firewall Demo](assets/demo.gif)
+
+---
+
+## Four Non-Negotiable Invariants
+
+1. **Zero Egress (Independently Verifiable):** 100% offline execution, zero telemetry, zero outbound HTTP/TCP sockets, and zero network DLLs/libraries in the binary import table. Verify in Airplane Mode, with `SHA256SUMS.txt`, or using OS socket/import inspectors (`Get-Process` / `netstat` / `ss` / `dumpbin` / `ldd`).
+2. **Zero Idle RAM:** Runs on demand over MCP `stdio` with no background daemon (`22.1 MiB` steady WS / `15.1 MiB` Private RSS across 500 active MCP requests; `0 MiB` when closed).
+3. **Zero Lock-In:** Your source of truth stays plain Markdown and CSV files indexed into a rebuildable local WAL SQLite FTS5 file (`.brain-matter/index.db`).
+4. **Fail-Closed 4-Layer Context Firewall:**
+   - **Layer 1 (Structural Boundaries):** Canonical vault path-jailing (blocks `../`, drive prefixes, null bytes, symlinks, and NTFS junctions), `.bmignore` + built-in exclusions (`.env*`, `*.key`, `*.pem`, `*.p12`, `secrets/**`) checked against both requested and resolved paths, and YAML frontmatter gating (`bm_access: deny`, `sensitivity: secret`).
+   - **Layer 2 (`aho-corasick` + Checksum PII Detectors):** Fast prefix screening for 20+ cloud, webhook, database, and developer token formats (`AWS`, `GitHub`, `OpenAI`, `Stripe`, `Slack` tokens & webhooks, `Discord` webhooks, `Google`, `SendGrid`, `GitLab`, `NPM`, `HuggingFace`, `Shopify`, `DigitalOcean`, `Azure Storage`, `Telegram`, `Basic` Auth headers, `DB` connection strings, `JWT`, and complete/unclosed `PEM` blocks) plus mathematically validated `CREDIT_CARD` (Luhn + IIN), `AADHAAR` (Verhoeff), `IN_PAN`, `IN_GSTIN` (mod-36), `US_SSN` (SSA ranges + context), and `IBAN` (ISO 13616 Mod-97) across adjacent CSV/whitespace delimiters and multi-row CSV headers.
+   - **Layer 3 (Context-Aware Shannon Entropy):** Detects high-entropy keys/tokens within 40 characters of sensitive fields (including URL query and trailing path parameters) while allowlisting UUIDv4s, SSH public keys, 40-char Git SHAs, 64-char SHA-256 digests, semver tags, file paths, and code identifiers.
+   - **Layer 4 (Full-Chunk Enforcement & Isolation):** Inspects complete chunks with 4x over-fetch *before* snippet extraction (`redact` vs. `block` policy), collapses missing/denied errors to `"Document or chunk unavailable."`, and wraps both `search_vault` and `read_chunk` payloads inside `<bm_untrusted_document trust="data_only">` delimiters.
+
+---
+
+## Installing & Verifying Prebuilt Binaries
+
+Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-apple-darwin`, or `x86_64-apple-darwin`) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/dalalvivang/brain-matter/releases):
+
+- **Linux / macOS:**
+  ```bash
+  sha256sum -c SHA256SUMS.txt --ignore-missing
+  tar -xzf bm-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
+  chmod +x bm-v0.1.1-*/bm
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Get-FileHash .\bm-v0.1.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256
+  Get-Content .\SHA256SUMS.txt
+  Expand-Archive .\bm-v0.1.1-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
+  ```
+
+Place `bm` (`bm.exe`) on your `PATH`.
+
+---
+
+## 60-Second Quickstart & Zero-Egress Check
+
+Run the built-in offline demo in an isolated temporary directory first (safe to run completely offline / in Airplane Mode; touches zero personal files):
+
+```bash
+bm demo
+```
+
+Initialize and serve a real vault:
+
+```bash
+# 1. Create firewall.toml, .bmignore, and .brain-matter/
+bm init --vault ./vault
+
+# 2. Index Markdown and CSV documents incrementally (BLAKE3 + WAL FTS5)
+bm index --config ./vault/firewall.toml
+
+# 3. Audit excluded files, blocked frontmatter, and inline DLP rule hits in parallel (never prints raw secret values)
+bm scan --dlp --summary --config ./vault/firewall.toml
+
+# 4. Run a local search through all 4 firewall layers
+bm search "deployment runbook" --config ./vault/firewall.toml
+
+# 5. Start the on-demand MCP stdio server
+bm serve --config ./vault/firewall.toml
+```
+
+---
+
+## MCP Client Configuration
+
+Ready-to-paste examples live under [`examples/mcp/`](examples/mcp/):
+
+- **Claude Desktop:** [`examples/mcp/claude-desktop.json`](examples/mcp/claude-desktop.json)
+- **Cursor:** [`examples/mcp/cursor.json`](examples/mcp/cursor.json)
+- **Windsurf:** [`examples/mcp/windsurf.json`](examples/mcp/windsurf.json)
+- **Ollama / Continue.dev / Local Hosts:** [`examples/mcp/ollama-mcp.md`](examples/mcp/ollama-mcp.md)
+
+```json
+{
+  "mcpServers": {
+    "brain-matter": {
+      "command": "bm",
+      "args": ["serve", "--config", "/path/to/your/vault/firewall.toml"]
+    }
+  }
+}
+```
+
+MCP tools exposed (`read_only_hint = true`, zero write surface):
+- `search_vault` — Ranked BM25 search inspecting full chunks through the 4-layer Context Firewall before returning bounded snippets wrapped in `<bm_untrusted_document>`.
+- `read_chunk` — Path-jailed, redacted/blocked chunk reader wrapped in `<bm_untrusted_document>`.
+- `list_sources` — Lists visible relative document paths (omits `.bmignore`d and `deny`/`secret` docs).
+- `firewall_stats` — Non-identifying runtime status (detailed counters hidden unless `expose_firewall_stats_to_mcp = true`).
+
+---
+
+## Reproducible Benchmarks & Corpus Accuracy
+
+Run the exact synthetic benchmark locally on any machine to verify performance against your own hardware:
+
+```bash
+bm bench --files 10000 --queries 100
+```
+
+> **Windows Note:** Windows Defender real-time scanning of freshly downloaded unsigned binaries creating 10,000 temp files can temporarily inflate cold-index wall time (`windows-latest` CI measures `1.21 s`). Pass `--check` to enforce strict exit-code gates in automation.
+
+Measured in `v0.1.1` on Windows `x86_64` (stripped release binary, active Layer 2–4 redaction, `0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
+
+| Metric | Measured Result (`v0.1.1`) | Comparison / Target |
+| --- | --- | --- |
+| Synthetic 10k `bm bench` | `1.585 s` cold (`6,309 files/s`), `324.0 ms` no-op, Search `p50 = 7.649 ms` / `p99 = 13.266 ms`, Peak RSS `24.301 MiB` | `cold < 3.0 s`, `p99 < 15.0 ms` (**PASS**) |
+| Parallel 10k CLI `bm scan --dlp` | **`599.1 ms`** (`576.8 ms` `--summary`, `30.19 MiB` max RSS) | **`18.4×` faster** than `v0.1.0`; **`2.2×` faster than `gitleaks 8.30.1`** (`1,331.7 ms`) |
+| 10k `bm search` vs. `ripgrep` | **`57.6 ms`** (`13.00 MiB` max RSS) | **`5.0×` faster than `rg -m 5`** (`290.3 ms`, `15.12 MiB` RSS) with full 4-layer DLP |
+| Live MCP `bm serve` (`500` requests, 10k vault) | `0` errors, `p50 = 2.553 ms`, `p99 = 14.409 ms`, steady `22.1 MiB` WS / `15.1 MiB` Private RSS, `10.5 ms` EOF exit | `0` idle MiB when closed |
+| Stripped `bm.exe` binary size | `6.76 MiB` (`7,090,176` bytes, bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs) |
+| Golden Redaction Corpus (`548` synthetic cases) | `100.000%` recall (`278/278`), `0.000%` FP (`0/270`) | `>= 99%` recall, `< 1%` FP |
+| External `Lercas/prowlbench` (`24,603` multilingual cases) | **`0` panics**, `49,791 cases/s`, **`93.843%` Prec / `59.854%` Rec / `73.090%` F1** (`83.93%` T1, `0.00%` SSH pubkey FP) | Beats `gitleaks 8.30.1` on 2k slice (`73.25%` vs. `55.77%` F1) |
+
+---
+
+## Feedback, Security & Documentation
+
+- [Threat Model & Explicit Non-Goals](docs/THREAT_MODEL.md)
+- [Security Policy & PoC Triage Rules](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+- **Issues & DLP Edge Cases:** Submit bug reports, hardware benchmarks, or synthetic DLP false-positive / false-negative cases via [GitHub Issues](https://github.com/dalalvivang/brain-matter/issues).
+
+## License
+
+Brain Matter (`bm`) is free-to-use proprietary software distributed as compiled Community binaries. See [LICENSE-COMMUNITY.md](LICENSE-COMMUNITY.md) for full license terms and limitations.

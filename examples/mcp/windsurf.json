@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "brain-matter": {
+      "command": "bm",
+      "args": [
+        "serve",
+        "--config",
+        "/path/to/your/vault/firewall.toml"
+      ]
+    }
+  }
+}
