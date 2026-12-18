@@ -30,15 +30,17 @@ Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-w
 - **Linux / macOS:**
   ```bash
   sha256sum -c SHA256SUMS.txt --ignore-missing
-  tar -xzf bm-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
-  chmod +x bm-v0.1.1-*/bm
+  tar -xzf bm-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+  chmod +x bm-v0.2.0-*/bm
   ```
 - **Windows (PowerShell):**
   ```powershell
-  Get-FileHash .\bm-v0.1.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256
+  Get-FileHash .\bm-v0.2.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256
   Get-Content .\SHA256SUMS.txt
-  Expand-Archive .\bm-v0.1.1-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
+  Expand-Archive .\bm-v0.2.0-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
   ```
+- **Package Manager Manifests (Scoop, Homebrew, WinGet):** See [`packaging/README.md`](packaging/README.md).
+- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.0-sbom.cdx.json`), and per-target zero-egress import-table verification reports (`bm-v0.2.0-verify-<target>.txt`).
 
 Place `bm` (`bm.exe`) on your `PATH`.
 
@@ -130,6 +132,8 @@ Measured in `v0.1.1` on Windows `x86_64` (stripped release binary, active Layer 
 - [Threat Model & Explicit Non-Goals](docs/THREAT_MODEL.md)
 - [Security Policy & PoC Triage Rules](SECURITY.md)
 - [Changelog](CHANGELOG.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+- [Package Manager Manifests](packaging/README.md)
 - **Issues & DLP Edge Cases:** Submit bug reports, hardware benchmarks, or synthetic DLP false-positive / false-negative cases via [GitHub Issues](https://github.com/dalalvivang/brain-matter/issues).
 
 ## License

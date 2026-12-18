@@ -1,0 +1,28 @@
+{
+  "architecture": {
+    "64bit": {
+      "extract_dir": "bm-v0.2.0-x86_64-pc-windows-msvc",
+      "hash": "03c48a3a166ee35227b7447717ea60f6657905b8f4ee7f25530c5be365fe476b",
+      "url": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.0/bm-v0.2.0-x86_64-pc-windows-msvc.zip"
+    }
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "extract_dir": "bm-v$version-x86_64-pc-windows-msvc",
+        "url": "https://github.com/dalalvivang/brain-matter/releases/download/v$version/bm-v$version-x86_64-pc-windows-msvc.zip"
+      }
+    }
+  },
+  "bin": "bm.exe",
+  "checkver": {
+    "github": "https://github.com/dalalvivang/brain-matter"
+  },
+  "description": "Zero-egress local-first AI Context Firewall & SQLite FTS5 MCP engine in Rust",
+  "homepage": "https://github.com/dalalvivang/brain-matter",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://github.com/dalalvivang/brain-matter/blob/main/LICENSE-COMMUNITY.md"
+  },
+  "version": "0.2.0"
+}

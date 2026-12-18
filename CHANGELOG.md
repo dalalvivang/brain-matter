@@ -2,6 +2,20 @@
 
 All notable changes to **Brain Matter (`bm`)** will be documented in this file.
 
+## [0.2.0] - 2026-12-19
+
+### Added
+- **Legal & Supply-Chain Transparency:**
+  - Bundled `LICENSE-COMMUNITY.md` and auto-generated `THIRD_PARTY_NOTICES.md` inside every release archive (replacing the legacy root `LICENSE` file).
+  - Added CycloneDX 1.5 JSON SBOM (`bm-v0.2.0-sbom.cdx.json`) and per-target zero-egress import-table verification reports (`bm-v0.2.0-verify-<target>.txt`) as release artifacts.
+  - Added secret-gated Ed25519 checksum signing (`SHA256SUMS.txt.sig`), Windows Authenticode signing, macOS Developer ID signing/notarization, and optional GitHub Artifact Attestations (for Enterprise Cloud private repos).
+- **Package Manager Manifests:** Added ready-to-publish Scoop (`packaging/scoop/brain-matter.json`), Homebrew (`packaging/homebrew/brain-matter.rb`), and WinGet (`packaging/winget/`) manifests pointing strictly to public binary releases.
+- **Expanded Bot-Token DLP Detection:** Added snowflake-validated `DISCORD_BOT_TOKEN` detection (decoding base64 user IDs to 15–21 ASCII digits + entropy check) and broadened `TELEGRAM_BOT_TOKEN` detection beyond `:AA` with mixed-class Shannon entropy gating to minimize false positives.
+- **Private Dual-Edition Split:** Established strict link-time isolation between the public Community binary (`bm`) and private-only Pro extensions (encrypted at-rest index, tamper-evident hash-chained audit logs, and extended document parsers), enforced by automated binary symbol auditing on every CI and release build.
+
+### Fixed
+- **CI Reliability (`windows-latest`):** Serialized live MCP subprocess tests to eliminate scheduler contention against strict EOF-exit (`< 100 ms`) and RSS checks on 2-vCPU CI runners.
+
 ## [0.1.1] - 2026-12-18
 
 ### Fixed

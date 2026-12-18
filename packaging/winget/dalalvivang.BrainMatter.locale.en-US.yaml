@@ -1,0 +1,18 @@
+PackageIdentifier: dalalvivang.BrainMatter
+PackageVersion: 0.2.0
+PackageLocale: en-US
+Publisher: dalalvivang
+PublisherUrl: https://github.com/dalalvivang/brain-matter
+PackageName: Brain Matter
+PackageUrl: https://github.com/dalalvivang/brain-matter
+License: Proprietary (Community Binary License)
+LicenseUrl: https://github.com/dalalvivang/brain-matter/blob/main/LICENSE-COMMUNITY.md
+ShortDescription: Zero-egress local-first AI Context Firewall and SQLite FTS5 MCP engine.
+Tags:
+  - mcp
+  - security
+  - dlp
+  - obsidian
+  - ai
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

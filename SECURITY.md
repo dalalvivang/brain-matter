@@ -15,7 +15,8 @@ All core engine code is compiled in Rust with `#![forbid(unsafe_code)]`.
 
 | Version | Supported |
 | --- | --- |
-| `0.1.x` | Yes (latest `v0.1.*` Community release) |
+| `0.2.x` | Yes (latest `v0.2.*` Community release) |
+| `0.1.x` | Security fixes migrated to `0.2.x` |
 
 ## Reporting a Vulnerability
 
