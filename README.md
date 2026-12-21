@@ -17,7 +17,7 @@ It gives AI agents millisecond BM25 search over local files **without leaking `.
 3. **Zero Lock-In:** Your source of truth stays plain Markdown and CSV files indexed into a rebuildable local WAL SQLite FTS5 file (`.brain-matter/index.db`).
 4. **Fail-Closed 4-Layer Context Firewall:**
    - **Layer 1 (Structural Boundaries):** Canonical vault path-jailing (blocks `../`, drive prefixes, null bytes, symlinks, and NTFS junctions), `.bmignore` + built-in exclusions (`.env*`, `*.key`, `*.pem`, `*.p12`, `secrets/**`) checked against both requested and resolved paths, and YAML frontmatter gating (`bm_access: deny`, `sensitivity: secret`).
-   - **Layer 2 (`aho-corasick` + Checksum PII Detectors):** Fast prefix screening for 20+ cloud, webhook, database, and developer token formats (`AWS`, `GitHub`, `OpenAI`, `Stripe`, `Slack` tokens & webhooks, `Discord` webhooks, `Google`, `SendGrid`, `GitLab`, `NPM`, `HuggingFace`, `Shopify`, `DigitalOcean`, `Azure Storage`, `Telegram`, `Basic` Auth headers, `DB` connection strings, `JWT`, and complete/unclosed `PEM` blocks) plus mathematically validated `CREDIT_CARD` (Luhn + IIN), `AADHAAR` (Verhoeff), `IN_PAN`, `IN_GSTIN` (mod-36), `US_SSN` (SSA ranges + context), and `IBAN` (ISO 13616 Mod-97) across adjacent CSV/whitespace delimiters and multi-row CSV headers.
+   - **Layer 2 (`aho-corasick` + Checksum PII Detectors):** Fast prefix screening for 20+ cloud, bot, webhook, database, and developer token formats (`AWS`, `GitHub`, `OpenAI`, `Stripe`, `Slack` tokens & webhooks, `Discord` bot tokens & webhooks, `Google`, `SendGrid`, `GitLab`, `NPM`, `HuggingFace`, `Shopify`, `DigitalOcean`, `Azure Storage`, broadened `Telegram` bot tokens, `Basic` Auth headers, `DB` connection strings, `JWT`, and complete/unclosed `PEM` blocks) plus mathematically validated `CREDIT_CARD` (Luhn + IIN), `AADHAAR` (Verhoeff), `IN_PAN`, `IN_GSTIN` (mod-36), `US_SSN` (SSA ranges + context), and `IBAN` (ISO 13616 Mod-97) across adjacent CSV/whitespace delimiters and multi-row CSV headers.
    - **Layer 3 (Context-Aware Shannon Entropy):** Detects high-entropy keys/tokens within 40 characters of sensitive fields (including URL query and trailing path parameters) while allowlisting UUIDv4s, SSH public keys, 40-char Git SHAs, 64-char SHA-256 digests, semver tags, file paths, and code identifiers.
    - **Layer 4 (Full-Chunk Enforcement & Isolation):** Inspects complete chunks with 4x over-fetch *before* snippet extraction (`redact` vs. `block` policy), collapses missing/denied errors to `"Document or chunk unavailable."`, and wraps both `search_vault` and `read_chunk` payloads inside `<bm_untrusted_document trust="data_only">` delimiters.
 
@@ -40,7 +40,7 @@ Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-w
   Expand-Archive .\bm-v0.2.0-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
   ```
 - **Package Manager Manifests (Scoop, Homebrew, WinGet):** See [`packaging/README.md`](packaging/README.md).
-- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.0-sbom.cdx.json`), and per-target zero-egress import-table verification reports (`bm-v0.2.0-verify-<target>.txt`).
+- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.0-sbom.cdx.json`, documenting the Linux `x86_64` release build graph), and per-target zero-egress import-table verification reports (`bm-v0.2.0-verify-<target>.txt`). Each platform archive also bundles its exact target-specific `THIRD_PARTY_NOTICES.md`.
 
 Place `bm` (`bm.exe`) on your `PATH`.
 
@@ -113,17 +113,17 @@ bm bench --files 10000 --queries 100
 
 > **Windows Note:** Windows Defender real-time scanning of freshly downloaded unsigned binaries creating 10,000 temp files can temporarily inflate cold-index wall time (`windows-latest` CI measures `1.21 s`). Pass `--check` to enforce strict exit-code gates in automation.
 
-Measured in `v0.1.1` on Windows `x86_64` (stripped release binary, active Layer 2–4 redaction, `0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
+External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-request `serve` figures below were measured on the `v0.1.1` baseline on Windows `x86_64` (same core FTS5/DLP engine; `v0.2.0` adds `Discord`/`Telegram` bot-token detectors, CycloneDX SBOM, per-target import audits, and Scoop/Homebrew/WinGet manifests), while binary sizes reflect the published `v0.2.0` CI release builds (`0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
 
-| Metric | Measured Result (`v0.1.1`) | Comparison / Target |
+| Metric | Measured Result | Comparison / Target |
 | --- | --- | --- |
-| Synthetic 10k `bm bench` | `1.585 s` cold (`6,309 files/s`), `324.0 ms` no-op, Search `p50 = 7.649 ms` / `p99 = 13.266 ms`, Peak RSS `24.301 MiB` | `cold < 3.0 s`, `p99 < 15.0 ms` (**PASS**) |
-| Parallel 10k CLI `bm scan --dlp` | **`599.1 ms`** (`576.8 ms` `--summary`, `30.19 MiB` max RSS) | **`18.4×` faster** than `v0.1.0`; **`2.2×` faster than `gitleaks 8.30.1`** (`1,331.7 ms`) |
-| 10k `bm search` vs. `ripgrep` | **`57.6 ms`** (`13.00 MiB` max RSS) | **`5.0×` faster than `rg -m 5`** (`290.3 ms`, `15.12 MiB` RSS) with full 4-layer DLP |
-| Live MCP `bm serve` (`500` requests, 10k vault) | `0` errors, `p50 = 2.553 ms`, `p99 = 14.409 ms`, steady `22.1 MiB` WS / `15.1 MiB` Private RSS, `10.5 ms` EOF exit | `0` idle MiB when closed |
-| Stripped `bm.exe` binary size | `6.76 MiB` (`7,090,176` bytes, bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs) |
+| Synthetic 10k `bm bench` (`v0.1.1` baseline) | `1.585 s` cold (`6,309 files/s`), `324.0 ms` no-op, Search `p50 = 7.649 ms` / `p99 = 13.266 ms`, Peak RSS `24.301 MiB` | `cold < 3.0 s`, `p99 < 15.0 ms` (**PASS**) |
+| Parallel 10k CLI `bm scan --dlp` (`v0.1.1` baseline) | **`599.1 ms`** (`576.8 ms` `--summary`, `30.19 MiB` max RSS) | **`18.4×` faster** than `v0.1.0`; **`2.2×` faster than `gitleaks 8.30.1`** (`1,331.7 ms`) |
+| 10k `bm search` vs. `ripgrep` (`v0.1.1` baseline) | **`57.6 ms`** (`13.00 MiB` max RSS) | **`5.0×` faster than `rg -m 5`** (`290.3 ms`, `15.12 MiB` RSS) with full 4-layer DLP |
+| Live MCP `bm serve` (`500` requests, 10k vault, `v0.1.1` baseline) | `0` errors, `p50 = 2.553 ms`, `p99 = 14.409 ms`, steady `22.1 MiB` WS / `15.1 MiB` Private RSS, `10.5 ms` EOF exit | `0` idle MiB when closed |
+| Stripped `bm` binary sizes (`v0.2.0` CI releases) | **`5.97–7.41 MiB`** (`5.97 MiB` macOS ARM64, `6.41 MiB` macOS x64, `7.13 MiB` Linux x64, `7.41 MiB` / `7,771,136` bytes Windows x64; bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs verified in `bm-v0.2.0-verify-*.txt`) |
 | Golden Redaction Corpus (`548` synthetic cases) | `100.000%` recall (`278/278`), `0.000%` FP (`0/270`) | `>= 99%` recall, `< 1%` FP |
-| External `Lercas/prowlbench` (`24,603` multilingual cases) | **`0` panics**, `49,791 cases/s`, **`93.843%` Prec / `59.854%` Rec / `73.090%` F1** (`83.93%` T1, `0.00%` SSH pubkey FP) | Beats `gitleaks 8.30.1` on 2k slice (`73.25%` vs. `55.77%` F1) |
+| External `Lercas/prowlbench` (`24,603` multilingual cases, `v0.1.1` baseline) | **`0` panics**, `49,791 cases/s`, **`93.843%` Prec / `59.854%` Rec / `73.090%` F1** (`83.93%` T1, `0.00%` FP on `540` SSH pubkeys) | Beats `gitleaks 8.30.1` on 2k slice (`73.25%` vs. `55.77%` F1) |
 
 ---
 
