@@ -30,17 +30,18 @@ Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-w
 - **Linux / macOS:**
   ```bash
   sha256sum -c SHA256SUMS.txt --ignore-missing
-  tar -xzf bm-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
-  chmod +x bm-v0.2.0-*/bm
+  tar -xzf bm-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
+  chmod +x bm-v0.2.1-*/bm
   ```
 - **Windows (PowerShell):**
   ```powershell
-  Get-FileHash .\bm-v0.2.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256
+  Get-FileHash .\bm-v0.2.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256
   Get-Content .\SHA256SUMS.txt
-  Expand-Archive .\bm-v0.2.0-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
+  Expand-Archive .\bm-v0.2.1-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
   ```
+- **One-Click Install for Claude Desktop (`.mcpb`):** Download `bm-v0.2.1-<target>.mcpb` from [v0.2.1 Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) and double-click (or drag into Claude Desktop Settings → Extensions) to pick your vault folder with zero manual JSON editing (`bm serve --vault <dir>`).
 - **Package Manager Manifests (Scoop, Homebrew, WinGet):** See [`packaging/README.md`](packaging/README.md).
-- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.0-sbom.cdx.json`, documenting the Linux `x86_64` release build graph), and per-target zero-egress import-table verification reports (`bm-v0.2.0-verify-<target>.txt`). Each platform archive also bundles its exact target-specific `THIRD_PARTY_NOTICES.md`.
+- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.1-sbom.cdx.json`, documenting the Linux `x86_64` release build graph), per-target zero-egress import-table verification reports (`bm-v0.2.1-verify-<target>.txt`), and Official MCP Registry metadata (`server.json`). Each platform archive also bundles its exact target-specific `THIRD_PARTY_NOTICES.md`.
 
 Place `bm` (`bm.exe`) on your `PATH`.
 
@@ -69,7 +70,7 @@ bm scan --dlp --summary --config ./vault/firewall.toml
 # 4. Run a local search through all 4 firewall layers
 bm search "deployment runbook" --config ./vault/firewall.toml
 
-# 5. Start the on-demand MCP stdio server
+# 5. Start the on-demand MCP stdio server (or use zero-config: `bm serve --vault ./vault`)
 bm serve --config ./vault/firewall.toml
 ```
 
@@ -113,7 +114,7 @@ bm bench --files 10000 --queries 100
 
 > **Windows Note:** Windows Defender real-time scanning of freshly downloaded unsigned binaries creating 10,000 temp files can temporarily inflate cold-index wall time (`windows-latest` CI measures `1.21 s`). Pass `--check` to enforce strict exit-code gates in automation.
 
-External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-request `serve` figures below were measured on the `v0.1.1` baseline on Windows `x86_64` (same core FTS5/DLP engine; `v0.2.0` adds `Discord`/`Telegram` bot-token detectors, CycloneDX SBOM, per-target import audits, and Scoop/Homebrew/WinGet manifests), while binary sizes reflect the published `v0.2.0` CI release builds (`0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
+External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-request `serve` figures below were measured on the `v0.1.1` baseline on Windows `x86_64` (same core FTS5/DLP engine; `v0.2.0`/`v0.2.1` add `Discord`/`Telegram` bot-token detectors, `bm serve --vault`, `.mcpb` bundles, Official MCP Registry `server.json`, CycloneDX SBOM, per-target import audits, and Scoop/Homebrew/WinGet manifests), while binary sizes reflect the published `v0.2.1` CI release builds (`0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
 
 | Metric | Measured Result | Comparison / Target |
 | --- | --- | --- |
@@ -121,7 +122,7 @@ External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-
 | Parallel 10k CLI `bm scan --dlp` (`v0.1.1` baseline) | **`599.1 ms`** (`576.8 ms` `--summary`, `30.19 MiB` max RSS) | **`18.4×` faster** than `v0.1.0`; **`2.2×` faster than `gitleaks 8.30.1`** (`1,331.7 ms`) |
 | 10k `bm search` vs. `ripgrep` (`v0.1.1` baseline) | **`57.6 ms`** (`13.00 MiB` max RSS) | **`5.0×` faster than `rg -m 5`** (`290.3 ms`, `15.12 MiB` RSS) with full 4-layer DLP |
 | Live MCP `bm serve` (`500` requests, 10k vault, `v0.1.1` baseline) | `0` errors, `p50 = 2.553 ms`, `p99 = 14.409 ms`, steady `22.1 MiB` WS / `15.1 MiB` Private RSS, `10.5 ms` EOF exit | `0` idle MiB when closed |
-| Stripped `bm` binary sizes (`v0.2.0` CI releases) | **`5.97–7.41 MiB`** (`5.97 MiB` macOS ARM64, `6.41 MiB` macOS x64, `7.13 MiB` Linux x64, `7.41 MiB` / `7,771,136` bytes Windows x64; bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs verified in `bm-v0.2.0-verify-*.txt`) |
+| Stripped `bm` binary sizes (`v0.2.1` CI releases) | **`5.97–7.42 MiB`** (`5.97 MiB` macOS ARM64, `6.42 MiB` macOS x64, `7.14 MiB` Linux x64, `7.42 MiB` / `7,784,960` bytes Windows x64; bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs verified in `bm-v0.2.1-verify-*.txt`) |
 | Golden Redaction Corpus (`548` synthetic cases) | `100.000%` recall (`278/278`), `0.000%` FP (`0/270`) | `>= 99%` recall, `< 1%` FP |
 | External `Lercas/prowlbench` (`24,603` multilingual cases, `v0.1.1` baseline) | **`0` panics**, `49,791 cases/s`, **`93.843%` Prec / `59.854%` Rec / `73.090%` F1** (`83.93%` T1, `0.00%` FP on `540` SSH pubkeys) | Beats `gitleaks 8.30.1` on 2k slice (`73.25%` vs. `55.77%` F1) |
 

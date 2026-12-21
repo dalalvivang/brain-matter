@@ -2,6 +2,17 @@
 
 All notable changes to **Brain Matter (`bm`)** will be documented in this file.
 
+## [0.2.1] - 2026-12-21
+
+### Added
+- **Zero-Config `bm serve --vault <dir>` Mode:** Start the read-only MCP `stdio` server directly against any Markdown/CSV folder without requiring a pre-created `firewall.toml` (auto-creates `.brain-matter/` and applies built-in Layer 1 exclusions and `.bmignore` if present; loads `<dir>/firewall.toml` when present).
+- **One-Click `.mcpb` MCP Bundles & Official MCP Registry Support:** Added per-target `bm-v0.2.1-<target>.mcpb` bundles (`manifest_version: "0.4"`) for one-click Claude Desktop installation alongside `server.json` for the Official MCP Registry (`registry.modelcontextprotocol.io`).
+
+### Security & Fixes
+- **Hard Layer 1 Config Exclusion:** Added `firewall.toml`, `.bmignore`, and `.brain-matter/**` to built-in hard exclusions, `default_blocked_globs()`, and starter `.bmignore` templates so config and ignore files can never be indexed or exposed via MCP.
+- **Cleaner MCP `tools/list` JSON Schema:** Added `#[serde(default)]` to optional nullable fields in `search_vault` and `list_sources`, removing `limit` and `path_prefix` from `"required"` while preserving `anyOf` nullable branches.
+- **Cross-Compiled Notices Fix (`x86_64-apple-darwin`):** Passed `--target` through `xtask notices` to `cargo metadata --filter-platform` so cross-compiled Intel macOS archives accurately list `cpufeatures@0.3.2`.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

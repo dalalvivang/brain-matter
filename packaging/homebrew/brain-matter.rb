@@ -1,23 +1,23 @@
 class BrainMatter < Formula
   desc "Zero-egress local-first AI Context Firewall & SQLite FTS5 MCP engine"
   homepage "https://github.com/dalalvivang/brain-matter"
-  version "0.2.0"
+  version "0.2.1"
   license :cannot_represent
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.0/bm-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "45ce77f9f9c5752c94a78b086e3df2e0f30c37fa250356e69d7d0eda88fea7fe"
+      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-aarch64-apple-darwin.tar.gz"
+      sha256 "cfe811f576fe56107f84b7bf2679e2d37dba7f735f01146f43977c3b51867bad"
     else
-      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.0/bm-v0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "afadcc17bbacbaab24299421c92455c77e4f8b794ce03db40cc50acfcd2cad37"
+      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-apple-darwin.tar.gz"
+      sha256 "207da6636a2e9b83ff7cd871bb4e17048341308a762bf15ac22b3b4c47bbda59"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.0/bm-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "dc7c7db635af0fa2fa350d6acd8d34330cc9a4e89cd0c1a0c8cf61756f97211d"
+      url "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5cd11ddf5b2e050d0b31a36a0c28a226c41acd6669a3cb3a3b867247c0f325e0"
     end
   end
 
@@ -26,6 +26,6 @@ class BrainMatter < Formula
   end
 
   test do
-    assert_match "bm 0.2.0", shell_output("#{bin}/bm --version")
+    assert_match "bm 0.2.1", shell_output("#{bin}/bm --version")
   end
 end
