@@ -2,6 +2,8 @@
 
 **Local-First AI Context Firewall & Hybrid Knowledge Engine**
 
+[![Brain Matter MCP server](https://mcprush.com/badge/brain-matter-mcp/card.svg)](https://mcprush.com/to/brain-matter-mcp?ref=badge)
+
 Brain Matter (`bm`) is a **free, zero-egress proprietary Rust binary** (`#![forbid(unsafe_code)]`) serving an on-demand MCP `stdio` server and local SQLite FTS5 indexing engine at the **endpoint boundary** between your Markdown/CSV knowledge vault and AI assistants (Claude Desktop, Cursor, Windsurf, or local MCP hosts).
 
 It gives AI agents millisecond BM25 search over local files **without leaking `.env` secrets, private directories, API keys, financial PII, or prompt-injection payloads into model context.**
