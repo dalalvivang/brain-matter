@@ -52,8 +52,12 @@ Download the bundle for your OS from [`v0.2.1` Releases](https://github.com/dala
 - [Linux x64 (`bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb)
 
 ### 2. Scoop / Homebrew / WinGet Manifests
-Manifests synced to `v0.2.1` SHA-256 hashes live under [`packaging/`](packaging/README.md) — install directly from the local manifest files until signing-gated central taps are published:
-- **Scoop (Windows):** `scoop install ./packaging/scoop/brain-matter.json`
+Manifests synced to `v0.2.1` SHA-256 hashes live under [`packaging/`](packaging/README.md):
+- **Scoop (Windows — no clone required):**
+  ```powershell
+  scoop install https://raw.githubusercontent.com/dalalvivang/brain-matter/main/packaging/scoop/brain-matter.json
+  ```
+- *Download the platform `.zip`/`.tar.gz` directly from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1), or clone `dalalvivang/brain-matter` first to install via local Homebrew/WinGet manifests:*
 - **Homebrew (macOS / Linux x64):** `brew install --formula ./packaging/homebrew/brain-matter.rb`
 - **WinGet (Windows):** `winget install --manifest ./packaging/winget` *(enable local manifests via `winget settings --enable LocalManifestFiles` if needed)*
 
