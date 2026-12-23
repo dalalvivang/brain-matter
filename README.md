@@ -12,22 +12,53 @@ It gives AI agents millisecond BM25 search over local files **without leaking `.
 
 ---
 
+## Verify Zero-Egress Yourself
+
+Because Community binaries are closed-source, Brain Matter publishes independent verification artifacts alongside every [`v0.2.1` release](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) so you never have to take our word for it:
+
+- **Checksums:** [`SHA256SUMS.txt`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/SHA256SUMS.txt) covering all 4 platform archives, 4 `.mcpb` bundles, the SBOM, and all 4 import audits.
+- **SBOM:** [`bm-v0.2.1-sbom.cdx.json`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-sbom.cdx.json) (CycloneDX 1.5 JSON for the Linux `x86_64` release build graph; every archive also bundles its target-specific `THIRD_PARTY_NOTICES.md`).
+- **Binary Import-Table Reports (`0` network DLLs / libs, `0` host paths):**
+  [`Windows x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-pc-windows-msvc.txt) ·
+  [`Linux x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-unknown-linux-gnu.txt) ·
+  [`macOS ARM64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-aarch64-apple-darwin.txt) ·
+  [`macOS x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-apple-darwin.txt)
+- **Airplane-Mode Check:** Disconnect Wi-Fi and run `bm demo` — `0` outbound telemetry, `0` live TCP/UDP sockets (verify with `Get-NetTCPConnection`, `netstat`, or `ss`).
+
+---
+
 ## Four Non-Negotiable Invariants
 
-1. **Zero Egress (Independently Verifiable):** 100% offline execution, zero telemetry, zero outbound HTTP/TCP sockets, and zero network DLLs/libraries in the binary import table. Verify in Airplane Mode, with `SHA256SUMS.txt`, or using OS socket/import inspectors (`Get-Process` / `netstat` / `ss` / `dumpbin` / `ldd`).
+1. **Zero Egress (Independently Verifiable):** 100% offline execution, zero telemetry, zero outbound HTTP/TCP sockets, and zero network DLLs/libraries in the binary import table.
 2. **Zero Idle RAM:** Runs on demand over MCP `stdio` with no background daemon (`22.1 MiB` steady WS / `15.1 MiB` Private RSS across 500 active MCP requests; `0 MiB` when closed).
 3. **Zero Lock-In:** Your source of truth stays plain Markdown and CSV files indexed into a rebuildable local WAL SQLite FTS5 file (`.brain-matter/index.db`).
 4. **Fail-Closed 4-Layer Context Firewall:**
-   - **Layer 1 (Structural Boundaries):** Canonical vault path-jailing (blocks `../`, drive prefixes, null bytes, symlinks, and NTFS junctions), `.bmignore` + built-in exclusions (`.env*`, `*.key`, `*.pem`, `*.p12`, `secrets/**`) checked against both requested and resolved paths, and YAML frontmatter gating (`bm_access: deny`, `sensitivity: secret`).
+   - **Layer 1 (Structural Boundaries):** Canonical vault path-jailing (blocks `../`, drive prefixes, null bytes, symlinks, and NTFS junctions), `.bmignore` + built-in exclusions (`.env*`, `firewall.toml`, `.bmignore`, `.brain-matter/**`, `*.key`, `*.pem`, `*.p12`, `secrets/**`) checked against both requested and resolved paths, and YAML frontmatter gating (`bm_access: deny`, `sensitivity: secret`).
    - **Layer 2 (`aho-corasick` + Checksum PII Detectors):** Fast prefix screening for 20+ cloud, bot, webhook, database, and developer token formats (`AWS`, `GitHub`, `OpenAI`, `Stripe`, `Slack` tokens & webhooks, `Discord` bot tokens & webhooks, `Google`, `SendGrid`, `GitLab`, `NPM`, `HuggingFace`, `Shopify`, `DigitalOcean`, `Azure Storage`, broadened `Telegram` bot tokens, `Basic` Auth headers, `DB` connection strings, `JWT`, and complete/unclosed `PEM` blocks) plus mathematically validated `CREDIT_CARD` (Luhn + IIN), `AADHAAR` (Verhoeff), `IN_PAN`, `IN_GSTIN` (mod-36), `US_SSN` (SSA ranges + context), and `IBAN` (ISO 13616 Mod-97) across adjacent CSV/whitespace delimiters and multi-row CSV headers.
    - **Layer 3 (Context-Aware Shannon Entropy):** Detects high-entropy keys/tokens within 40 characters of sensitive fields (including URL query and trailing path parameters) while allowlisting UUIDv4s, SSH public keys, 40-char Git SHAs, 64-char SHA-256 digests, semver tags, file paths, and code identifiers.
    - **Layer 4 (Full-Chunk Enforcement & Isolation):** Inspects complete chunks with 4x over-fetch *before* snippet extraction (`redact` vs. `block` policy), collapses missing/denied errors to `"Document or chunk unavailable."`, and wraps both `search_vault` and `read_chunk` payloads inside `<bm_untrusted_document trust="data_only">` delimiters.
 
 ---
 
-## Installing & Verifying Prebuilt Binaries
+## Installing & Running Locally (`stdio` — No `npx` Required)
 
-Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-apple-darwin`, or `x86_64-apple-darwin`) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/dalalvivang/brain-matter/releases):
+Brain Matter ships as a single self-contained native binary (no Node.js, Python, Docker, or cloud proxy required). Pick whichever path is fastest:
+
+### 1. One-Click Claude Desktop Bundle (`.mcpb`)
+Download the bundle for your OS from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) and double-click (or drag into **Claude Desktop → Settings → Extensions**) to choose your vault folder with zero JSON editing (`bm serve --vault <dir>`):
+- [Windows x64 (`bm-v0.2.1-x86_64-pc-windows-msvc.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-pc-windows-msvc.mcpb)
+- [macOS Apple Silicon (`bm-v0.2.1-aarch64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-aarch64-apple-darwin.mcpb)
+- [macOS Intel (`bm-v0.2.1-x86_64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-apple-darwin.mcpb)
+- [Linux x64 (`bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb)
+
+### 2. Scoop / Homebrew / WinGet Manifests
+Manifests synced to `v0.2.1` SHA-256 hashes live under [`packaging/`](packaging/README.md) — install directly from the local manifest files until signing-gated central taps are published:
+- **Scoop (Windows):** `scoop install ./packaging/scoop/brain-matter.json`
+- **Homebrew (macOS / Linux x64):** `brew install --formula ./packaging/homebrew/brain-matter.rb`
+- **WinGet (Windows):** `winget install --manifest ./packaging/winget` *(enable local manifests via `winget settings --enable LocalManifestFiles` if needed)*
+
+### 3. Direct Archive Download & Checksum Verification
+Download your platform archive (`bm-v0.2.1-x86_64-pc-windows-msvc.zip`, `bm-v0.2.1-x86_64-unknown-linux-gnu.tar.gz`, `bm-v0.2.1-aarch64-apple-darwin.tar.gz`, or `bm-v0.2.1-x86_64-apple-darwin.tar.gz`) and `SHA256SUMS.txt` from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1):
 
 - **Linux / macOS:**
   ```bash
@@ -41,11 +72,21 @@ Download the archive for your platform (`x86_64-unknown-linux-gnu`, `x86_64-pc-w
   Get-Content .\SHA256SUMS.txt
   Expand-Archive .\bm-v0.2.1-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
   ```
-- **One-Click Install for Claude Desktop (`.mcpb`):** Download `bm-v0.2.1-<target>.mcpb` from [v0.2.1 Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) and double-click (or drag into Claude Desktop Settings → Extensions) to pick your vault folder with zero manual JSON editing (`bm serve --vault <dir>`).
-- **Package Manager Manifests (Scoop, Homebrew, WinGet):** See [`packaging/README.md`](packaging/README.md).
-- **Supply-Chain Verification:** Each release ships `SHA256SUMS.txt`, a CycloneDX 1.5 JSON SBOM (`bm-v0.2.1-sbom.cdx.json`, documenting the Linux `x86_64` release build graph), per-target zero-egress import-table verification reports (`bm-v0.2.1-verify-<target>.txt`), and Official MCP Registry metadata (`server.json`). Each platform archive also bundles its exact target-specific `THIRD_PARTY_NOTICES.md`.
 
-Place `bm` (`bm.exe`) on your `PATH`.
+Place `bm` (`bm.exe`) on your `PATH`, then add this snippet to Claude Desktop, Cursor, or Windsurf (or point at `--config /path/to/vault/firewall.toml` for custom policy):
+
+```json
+{
+  "mcpServers": {
+    "brain-matter": {
+      "command": "bm",
+      "args": ["serve", "--vault", "/path/to/your/vault"]
+    }
+  }
+}
+```
+
+Official MCP Registry metadata: [`server.json`](server.json) (`io.github.dalalvivang/brain-matter`).
 
 ---
 
@@ -141,4 +182,4 @@ External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-
 
 ## License
 
-Brain Matter (`bm`) is free-to-use proprietary software distributed as compiled Community binaries. See [LICENSE-COMMUNITY.md](LICENSE-COMMUNITY.md) for full license terms and limitations.
+Brain Matter Community (`bm`) is **free for local use** (zero-egress, no account, no cloud gateway) under the terms in [LICENSE-COMMUNITY.md](LICENSE-COMMUNITY.md); **air-gapped Pro/Enterprise licensing** (encrypted vault at rest, Office/PDF ingestion, tamper-evident audit chains, and offline commercial `.lic` licensing) is available directly via [GitHub](https://github.com/dalalvivang/brain-matter) / maintainer contact.
