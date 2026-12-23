@@ -1,9 +1,9 @@
 {
   "architecture": {
     "64bit": {
-      "extract_dir": "bm-v0.2.1-x86_64-pc-windows-msvc",
-      "hash": "0ecec8047bb406160938fcd60b62be17d9d06762da818a8058e66781d5722e8f",
-      "url": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-pc-windows-msvc.zip"
+      "extract_dir": "bm-v0.2.2-x86_64-pc-windows-msvc",
+      "hash": "fdf2e231435da0548103d39f143fb36030fb825867fbc84b1559078055b91f7a",
+      "url": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-pc-windows-msvc.zip"
     }
   },
   "autoupdate": {
@@ -24,5 +24,5 @@
     "identifier": "Proprietary",
     "url": "https://github.com/dalalvivang/brain-matter/blob/main/LICENSE-COMMUNITY.md"
   },
-  "version": "0.2.1"
+  "version": "0.2.2"
 }

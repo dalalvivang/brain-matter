@@ -2,6 +2,20 @@
 
 All notable changes to **Brain Matter (`bm`)** will be documented in this file.
 
+## [0.2.2] - 2026-12-24
+
+### Security & Hardening
+- **`heading_path` DLP & Prompt-Injection Isolation:** Inspected Markdown/CSV `heading_path` breadcrumbs through full DLP `redact`/`block` enforcement in both `search_vault` and `read_chunk` (including multi-chunk continuations `1..N`), and moved `Heading:` strictly inside `<bm_untrusted_document trust="data_only">` delimiters in MCP responses.
+- **In-Vault Symlink & NTFS Reparse Layer 1 Hardening:** Blocked symlinks and Windows reparse points outright during vault walking, indexing, and scanning (re-checking before file read), and evaluated `.bmignore` / built-in exclusions against both logical alias paths and canonical vault-relative paths.
+- **Layer 3 Entropy Gate Tightening:** Required a closing `]` in redaction-marker suppression, expanded sensitive-assignment checks (`access_key=`, `private_key=`, `signing_key=`, `credential=`, `bearer=`, `pat=`), narrowed SSH public-key downstream allowlisting, and prevented trailing `=`/`:` delimiters from skipping secret candidates (preserving `100.000%` recall / `0.000%` FP on the 548-case synthetic Golden Corpus).
+- **Pro Edition Fail-Closed Audit & Binary DLP Scan:** Added `sync_data()` durability and fail-closed `record_strict` propagation to Pro hash-chained audit logs, fixed Pro `scan --dlp` to scan extracted chunks for binary PDF/DOCX/XLSX containers without creating on-disk indexes, and capped XLSX archive entry count (`1,024`) plus `MAX_EXTRACTED_CHARS` during shared-string expansion.
+
+### Fixed
+- **Read-Only `bm scan --dlp`:** Ran `bm scan --dlp` against an isolated temporary scratch DB so `<vault>/.brain-matter/index.db` is no longer created inside scanned folders.
+- **Vault Paths with `#` / `?`:** Removed `SQLITE_OPEN_URI` when opening raw filesystem paths so vaults containing `#` or `?` index and search cleanly.
+- **MCP Server Version Sync:** Synced `bm-mcp` `serverInfo.version` dynamically via `env!("CARGO_PKG_VERSION")`.
+- **CI, Release & Manifest Automation:** Scoped release workflow top-level permissions to `contents: read` (elevating write/attestation/id-token strictly on `publish-release`), made `@anthropic-ai/mcpb validate` hard-fail on invalid bundles, added `.gitattributes` and `server.json` (`2025-12-11` schema) to `xtask` allowlist & `update-manifests`, and tightened `xtask` secret-scrub / username checks.
+
 ## [0.2.1] - 2026-12-21
 
 ### Added

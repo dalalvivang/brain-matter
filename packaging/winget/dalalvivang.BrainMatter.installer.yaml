@@ -1,13 +1,13 @@
 PackageIdentifier: dalalvivang.BrainMatter
-PackageVersion: 0.2.1
+PackageVersion: 0.2.2
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
-  - RelativeFilePath: bm-v0.2.1-x86_64-pc-windows-msvc\bm.exe
+  - RelativeFilePath: bm-v0.2.2-x86_64-pc-windows-msvc\bm.exe
     PortableCommandAlias: bm
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-pc-windows-msvc.zip
-    InstallerSha256: 0ECEC8047BB406160938FCD60B62BE17D9D06762DA818A8058E66781D5722E8F
+    InstallerUrl: https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-pc-windows-msvc.zip
+    InstallerSha256: FDF2E231435DA0548103D39F143FB36030FB825867FBC84B1559078055B91F7A
 ManifestType: installer
 ManifestVersion: 1.9.0

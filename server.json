@@ -1,50 +1,50 @@
 {
-    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-    "name":  "io.github.dalalvivang/brain-matter",
-    "title":  "Brain Matter",
-    "description":  "Zero-egress local AI Context Firewall \u0026 SQLite FTS5 MCP engine in Rust (free binary releases).",
-    "version":  "0.2.1",
-    "websiteUrl":  "https://github.com/dalalvivang/brain-matter",
-    "repository":  {
-                       "url":  "https://github.com/dalalvivang/brain-matter",
-                       "source":  "github"
-                   },
-    "packages":  [
-                     {
-                         "registryType":  "mcpb",
-                         "identifier":  "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-pc-windows-msvc.mcpb",
-                         "version":  "0.2.1",
-                         "fileSha256":  "35655ba39b9560d456727725a52abd5dea5e5624612f02aa365cd7d9a59271b4",
-                         "transport":  {
-                                           "type":  "stdio"
-                                       }
-                     },
-                     {
-                         "registryType":  "mcpb",
-                         "identifier":  "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-aarch64-apple-darwin.mcpb",
-                         "version":  "0.2.1",
-                         "fileSha256":  "5c7c9842b5e5fc7c042c36059cad84e1951bbaeecb0d970f43c3192331820bfa",
-                         "transport":  {
-                                           "type":  "stdio"
-                                       }
-                     },
-                     {
-                         "registryType":  "mcpb",
-                         "identifier":  "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-apple-darwin.mcpb",
-                         "version":  "0.2.1",
-                         "fileSha256":  "383833c392201cf1f05b4c178c79510b3e5dd7556b69a2c6d86dca772ca5cec5",
-                         "transport":  {
-                                           "type":  "stdio"
-                                       }
-                     },
-                     {
-                         "registryType":  "mcpb",
-                         "identifier":  "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb",
-                         "version":  "0.2.1",
-                         "fileSha256":  "0e65f8cd7b78d20f57c94abbe33770af3b65e9fb9715785f3b4e8d6edf895cfc",
-                         "transport":  {
-                                           "type":  "stdio"
-                                       }
-                     }
-                 ]
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Zero-egress local AI Context Firewall & SQLite FTS5 MCP engine in Rust (free binary releases).",
+  "name": "io.github.dalalvivang/brain-matter",
+  "packages": [
+    {
+      "fileSha256": "3a06ffc02ecdd2ef36d9cda1351902bc56495888b45bd692f4a21747349cfd45",
+      "identifier": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-pc-windows-msvc.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "fileSha256": "7a5ec656160f7effcd387e24b735d89e33bf6e10c7bfa33e5d88074d295dd37c",
+      "identifier": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-aarch64-apple-darwin.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "fileSha256": "ea65a8df5f3e1144606cc7dfea31b966edf8559e7b2f03e0a5140a6913509020",
+      "identifier": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-apple-darwin.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "fileSha256": "5aa5df688e755a2cf2a5f1e07653e566e77c36864ec02424782fdb33eca27ec3",
+      "identifier": "https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-unknown-linux-gnu.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.2"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/dalalvivang/brain-matter"
+  },
+  "title": "Brain Matter",
+  "version": "0.2.2",
+  "websiteUrl": "https://github.com/dalalvivang/brain-matter"
 }

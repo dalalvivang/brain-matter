@@ -14,15 +14,15 @@ It gives AI agents millisecond BM25 search over local files **without leaking `.
 
 ## Verify Zero-Egress Yourself
 
-Because Community binaries are closed-source, Brain Matter publishes independent verification artifacts alongside every [`v0.2.1` release](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) so you never have to take our word for it:
+Because Community binaries are closed-source, Brain Matter publishes independent verification artifacts alongside every [`v0.2.2` release](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.2) so you never have to take our word for it:
 
-- **Checksums:** [`SHA256SUMS.txt`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/SHA256SUMS.txt) covering all 4 platform archives, 4 `.mcpb` bundles, the SBOM, and all 4 import audits.
-- **SBOM:** [`bm-v0.2.1-sbom.cdx.json`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-sbom.cdx.json) (CycloneDX 1.5 JSON for the Linux `x86_64` release build graph; every archive also bundles its target-specific `THIRD_PARTY_NOTICES.md`).
+- **Checksums:** [`SHA256SUMS.txt`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/SHA256SUMS.txt) covering all 4 platform archives, 4 `.mcpb` bundles, the SBOM, and all 4 import audits.
+- **SBOM:** [`bm-v0.2.2-sbom.cdx.json`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-sbom.cdx.json) (CycloneDX 1.5 JSON for the Linux `x86_64` release build graph; every archive also bundles its target-specific `THIRD_PARTY_NOTICES.md`).
 - **Binary Import-Table Reports (`0` network DLLs / libs, `0` host paths):**
-  [`Windows x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-pc-windows-msvc.txt) ·
-  [`Linux x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-unknown-linux-gnu.txt) ·
-  [`macOS ARM64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-aarch64-apple-darwin.txt) ·
-  [`macOS x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-verify-x86_64-apple-darwin.txt)
+  [`Windows x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-verify-x86_64-pc-windows-msvc.txt) ·
+  [`Linux x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-verify-x86_64-unknown-linux-gnu.txt) ·
+  [`macOS ARM64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-verify-aarch64-apple-darwin.txt) ·
+  [`macOS x64`](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-verify-x86_64-apple-darwin.txt)
 - **Airplane-Mode Check:** Disconnect Wi-Fi and run `bm demo` — `0` outbound telemetry, `0` live TCP/UDP sockets (verify with `Get-NetTCPConnection`, `netstat`, or `ss`).
 
 ---
@@ -45,36 +45,36 @@ Because Community binaries are closed-source, Brain Matter publishes independent
 Brain Matter ships as a single self-contained native binary (no Node.js, Python, Docker, or cloud proxy required). Pick whichever path is fastest:
 
 ### 1. One-Click Claude Desktop Bundle (`.mcpb`)
-Download the bundle for your OS from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1) and double-click (or drag into **Claude Desktop → Settings → Extensions**) to choose your vault folder with zero JSON editing (`bm serve --vault <dir>`):
-- [Windows x64 (`bm-v0.2.1-x86_64-pc-windows-msvc.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-pc-windows-msvc.mcpb)
-- [macOS Apple Silicon (`bm-v0.2.1-aarch64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-aarch64-apple-darwin.mcpb)
-- [macOS Intel (`bm-v0.2.1-x86_64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-apple-darwin.mcpb)
-- [Linux x64 (`bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.1/bm-v0.2.1-x86_64-unknown-linux-gnu.mcpb)
+Download the bundle for your OS from [`v0.2.2` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.2) and double-click (or drag into **Claude Desktop → Settings → Extensions**) to choose your vault folder with zero JSON editing (`bm serve --vault <dir>`):
+- [Windows x64 (`bm-v0.2.2-x86_64-pc-windows-msvc.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-pc-windows-msvc.mcpb)
+- [macOS Apple Silicon (`bm-v0.2.2-aarch64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-aarch64-apple-darwin.mcpb)
+- [macOS Intel (`bm-v0.2.2-x86_64-apple-darwin.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-apple-darwin.mcpb)
+- [Linux x64 (`bm-v0.2.2-x86_64-unknown-linux-gnu.mcpb`)](https://github.com/dalalvivang/brain-matter/releases/download/v0.2.2/bm-v0.2.2-x86_64-unknown-linux-gnu.mcpb)
 
 ### 2. Scoop / Homebrew / WinGet Manifests
-Manifests synced to `v0.2.1` SHA-256 hashes live under [`packaging/`](packaging/README.md):
+Manifests synced to `v0.2.2` SHA-256 hashes live under [`packaging/`](packaging/README.md):
 - **Scoop (Windows — no clone required):**
   ```powershell
   scoop install https://raw.githubusercontent.com/dalalvivang/brain-matter/main/packaging/scoop/brain-matter.json
   ```
-- *Download the platform `.zip`/`.tar.gz` directly from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1), or clone `dalalvivang/brain-matter` first to install via local Homebrew/WinGet manifests:*
+- *Download the platform `.zip`/`.tar.gz` directly from [`v0.2.2` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.2), or clone `dalalvivang/brain-matter` first to install via local Homebrew/WinGet manifests:*
 - **Homebrew (macOS / Linux x64):** `brew install --formula ./packaging/homebrew/brain-matter.rb`
 - **WinGet (Windows):** `winget install --manifest ./packaging/winget` *(enable local manifests via `winget settings --enable LocalManifestFiles` if needed)*
 
 ### 3. Direct Archive Download & Checksum Verification
-Download your platform archive (`bm-v0.2.1-x86_64-pc-windows-msvc.zip`, `bm-v0.2.1-x86_64-unknown-linux-gnu.tar.gz`, `bm-v0.2.1-aarch64-apple-darwin.tar.gz`, or `bm-v0.2.1-x86_64-apple-darwin.tar.gz`) and `SHA256SUMS.txt` from [`v0.2.1` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.1):
+Download your platform archive (`bm-v0.2.2-x86_64-pc-windows-msvc.zip`, `bm-v0.2.2-x86_64-unknown-linux-gnu.tar.gz`, `bm-v0.2.2-aarch64-apple-darwin.tar.gz`, or `bm-v0.2.2-x86_64-apple-darwin.tar.gz`) and `SHA256SUMS.txt` from [`v0.2.2` Releases](https://github.com/dalalvivang/brain-matter/releases/tag/v0.2.2):
 
 - **Linux / macOS:**
   ```bash
   sha256sum -c SHA256SUMS.txt --ignore-missing
-  tar -xzf bm-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-  chmod +x bm-v0.2.1-*/bm
+  tar -xzf bm-v0.2.2-x86_64-unknown-linux-gnu.tar.gz
+  chmod +x bm-v0.2.2-*/bm
   ```
 - **Windows (PowerShell):**
   ```powershell
-  Get-FileHash .\bm-v0.2.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256
+  Get-FileHash .\bm-v0.2.2-x86_64-pc-windows-msvc.zip -Algorithm SHA256
   Get-Content .\SHA256SUMS.txt
-  Expand-Archive .\bm-v0.2.1-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
+  Expand-Archive .\bm-v0.2.2-x86_64-pc-windows-msvc.zip -DestinationPath .\bm
   ```
 
 Place `bm` (`bm.exe`) on your `PATH`, then add this snippet to Claude Desktop, Cursor, or Windsurf (or point at `--config /path/to/vault/firewall.toml` for custom policy):
@@ -161,7 +161,7 @@ bm bench --files 10000 --queries 100
 
 > **Windows Note:** Windows Defender real-time scanning of freshly downloaded unsigned binaries creating 10,000 temp files can temporarily inflate cold-index wall time (`windows-latest` CI measures `1.21 s`). Pass `--check` to enforce strict exit-code gates in automation.
 
-External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-request `serve` figures below were measured on the `v0.1.1` baseline on Windows `x86_64` (same core FTS5/DLP engine; `v0.2.0`/`v0.2.1` add `Discord`/`Telegram` bot-token detectors, `bm serve --vault`, `.mcpb` bundles, Official MCP Registry `server.json`, CycloneDX SBOM, per-target import audits, and Scoop/Homebrew/WinGet manifests), while binary sizes reflect the published `v0.2.1` CI release builds (`0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
+External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-request `serve` figures below were measured on the `v0.1.1` baseline on Windows `x86_64` (same core FTS5/DLP engine; `v0.2.x` adds `Discord`/`Telegram` bot-token detectors, `heading_path` DLP & isolation, symlink/entropy hardening, read-only `bm scan`, `#`/`?` vault path support, `bm serve --vault`, `.mcpb` bundles, Official MCP Registry `server.json`, CycloneDX SBOM, per-target import audits, and Scoop/Homebrew/WinGet manifests), while binary sizes reflect the published `v0.2.2` CI release builds (`0` network DLLs / `0` TCP or UDP sockets, `@modelcontextprotocol/inspector --cli --strict` `0` errors / `0` warnings):
 
 | Metric | Measured Result | Comparison / Target |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ External `prowlbench` (`24,603` cases), `gitleaks 8.30.1`, `rg -m 5`, and `500`-
 | Parallel 10k CLI `bm scan --dlp` (`v0.1.1` baseline) | **`599.1 ms`** (`576.8 ms` `--summary`, `30.19 MiB` max RSS) | **`18.4×` faster** than `v0.1.0`; **`2.2×` faster than `gitleaks 8.30.1`** (`1,331.7 ms`) |
 | 10k `bm search` vs. `ripgrep` (`v0.1.1` baseline) | **`57.6 ms`** (`13.00 MiB` max RSS) | **`5.0×` faster than `rg -m 5`** (`290.3 ms`, `15.12 MiB` RSS) with full 4-layer DLP |
 | Live MCP `bm serve` (`500` requests, 10k vault, `v0.1.1` baseline) | `0` errors, `p50 = 2.553 ms`, `p99 = 14.409 ms`, steady `22.1 MiB` WS / `15.1 MiB` Private RSS, `10.5 ms` EOF exit | `0` idle MiB when closed |
-| Stripped `bm` binary sizes (`v0.2.1` CI releases) | **`5.97–7.42 MiB`** (`5.97 MiB` macOS ARM64, `6.42 MiB` macOS x64, `7.14 MiB` Linux x64, `7.42 MiB` / `7,784,960` bytes Windows x64; bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs verified in `bm-v0.2.1-verify-*.txt`) |
+| Stripped `bm` binary sizes (`v0.2.2` CI releases) | **`5.98–7.44 MiB`** (`5.98 MiB` macOS ARM64, `6.43 MiB` macOS x64, `7.15 MiB` Linux x64, `7.44 MiB` / `7,798,272` bytes Windows x64; bundled SQLite FTS5) | `< 12.0 MiB` (`0` network DLLs verified in `bm-v0.2.2-verify-*.txt`) |
 | Golden Redaction Corpus (`548` synthetic cases) | `100.000%` recall (`278/278`), `0.000%` FP (`0/270`) | `>= 99%` recall, `< 1%` FP |
 | External `Lercas/prowlbench` (`24,603` multilingual cases, `v0.1.1` baseline) | **`0` panics**, `49,791 cases/s`, **`93.843%` Prec / `59.854%` Rec / `73.090%` F1** (`83.93%` T1, `0.00%` FP on `540` SSH pubkeys) | Beats `gitleaks 8.30.1` on 2k slice (`73.25%` vs. `55.77%` F1) |
 

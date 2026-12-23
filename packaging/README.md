@@ -1,6 +1,6 @@
 # Brain Matter Package Manager Manifests
 
-These manifests point strictly to the signed/checksummed **public binary releases** hosted on [`dalalvivang/brain-matter`](https://github.com/dalalvivang/brain-matter/releases). Zero source code is exposed.
+These manifests point strictly to the checksummed (SHA256SUMS.txt + SBOM + binary import audits) **public binary releases** hosted on [`dalalvivang/brain-matter`](https://github.com/dalalvivang/brain-matter/releases). Zero source code is exposed.
 
 ## Available Manifests
 - **Scoop (Windows):** `packaging/scoop/brain-matter.json`
